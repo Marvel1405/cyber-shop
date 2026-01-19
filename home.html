@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber-Shop | My Mobile Store</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./logo.PNG" />
+  </head>
+  <body>
+    <header class="mobile-header">
+      <div class="search-bar-container">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search for items..."
+          oninput="filterProducts()"
+        />
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="login-page" class="page glass-card">
+        <h2 class="title">Welcome Back</h2>
+        <p class="subtitle">Please sign in to your account</p>
+        <input type="email" id="log-email" placeholder="Email Address" />
+        <input type="password" id="log-pass" placeholder="Password" />
+        <button class="btn-checkout" onclick="handleLogin()">Sign In</button>
+        <p onclick="showPage('signup-page')" class="link">
+          Don't have an account? Sign up here
+        </p>
+      </section>
+
+      <section id="signup-page" class="page glass-card" style="display: none">
+        <h2 class="title">Create Your Account</h2>
+        <p class="subtitle">Join us to start shopping</p>
+        <input type="text" id="reg-name" placeholder="Your Full Name" />
+        <input type="email" id="reg-email" placeholder="Email Address" />
+        <input type="password" id="reg-pass" placeholder="Create Password" />
+        <button class="btn-checkout" onclick="handleSignup()">
+          Create My Account
+        </button>
+        <p onclick="showPage('login-page')" class="link">
+          Already have an account? Sign in
+        </p>
+      </section>
+
+      <section id="home-page" class="page" style="display: none">
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <section id="cart-page" class="page" style="display: none">
+        <h2 class="section-title">My Shopping Cart</h2>
+        <div id="cart-list"></div>
+
+        <div class="glass-card">
+          <h3>Where should we deliver?</h3>
+          <input
+            type="text"
+            id="delivery-address"
+            placeholder="Enter your full home or office address"
+          />
+          <div class="fee-row">Delivery Fee: ₦2,500 (Pay on Delivery)</div>
+        </div>
+
+        <div id="checkout-footer" class="checkout-footer">
+          <div class="total-box">
+            Total Due: ₦<span id="cart-total-amount">0</span>
+          </div>
+          <button class="btn-checkout" onclick="confirmOrder()">
+            Confirm Order
+          </button>
+        </div>
+      </section>
+
+      <section id="tracking-page" class="page glass-card" style="display: none">
+        <div id="receipt-area">
+          <h2 style="color: var(--accent); text-align: center">
+            Order Placed Successfully!
+          </h2>
+          <p style="text-align: center; font-size: 0.85rem">
+            Please have your cash or POS ready for the courier.
+          </p>
+          <div class="receipt-divider">
+            <p><strong>Order ID:</strong> <span id="receipt-ref"></span></p>
+            <p><strong>Customer:</strong> <span id="receipt-user"></span></p>
+          </div>
+          <div id="receipt-items"></div>
+          <div class="receipt-footer">
+            <p>
+              <strong>Delivering to:</strong>
+              <span id="track-addr-display"></span>
+            </p>
+            <h3 style="color: var(--accent)">
+              Total to Pay: ₦<span id="receipt-total"></span>
+            </h3>
+          </div>
+        </div>
+        <button class="btn-checkout" onclick="window.print()">
+          Download Receipt as PDF
+        </button>
+        <button
+          class="btn-checkout"
+          style="background: #333; color: white; margin-top: 10px"
+          onclick="showPage('home-page')"
+        >
+          Back to Shop
+        </button>
+      </section>
+
+      <section
+        id="dashboard-page"
+        class="page glass-card"
+        style="display: none"
+      >
+        <h2 class="section-title">My Profile</h2>
+        <div class="profile-container">
+          <img
+            id="profile-img"
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+          />
+          <input
+            type="file"
+            id="image-input"
+            accept="image/*"
+            onchange="previewImage(event)"
+          />
+          <p style="font-size: 0.7rem; color: #888">Tap photo to change</p>
+        </div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="db-name" />
+          <label>Email Address</label>
+          <input type="email" id="db-email" />
+          <button class="btn-checkout" onclick="updateUserData()">
+            Update My Information
+          </button>
+        </div>
+
+        <hr style="border: 0.5px solid var(--border); margin: 25px 0" />
+
+        <h3>My Order History</h3>
+        <div id="order-history-list"></div>
+
+        <button
+          class="btn-checkout"
+          style="background: #ff3333; color: white; margin-top: 30px"
+          onclick="logout()"
+        >
+          Log Out of My Account
+        </button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="nav-item" onclick="showPage('home-page')">
+        <span>🏠</span>
+        <p>Home</p>
+      </div>
+      <div class="nav-item" onclick="showPage('cart-page')">
+        <span class="badge-container"
+          >🛒<span id="cart-badge" class="badge">0</span></span
+        >
+        <p>Cart</p>
+      </div>
+      <div class="nav-item" onclick="showPage('dashboard-page')">
+        <span>👤</span>
+        <p>Profile</p>
+      </div>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
